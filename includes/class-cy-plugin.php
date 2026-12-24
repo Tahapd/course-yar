@@ -20,12 +20,25 @@ final class CY_Plugin {
     }
 
     private function load_dependencies() {
-        // وابستگی‌ها بعداً اضافه می‌شوند
+
+        require_once CY_PATH . 'includes/class-cy-cpt.php';
+        require_once CY_PATH . 'includes/class-cy-taxonomy.php';
+        require_once CY_PATH . 'includes/class-cy-metabox.php';
+
+        // در init_hooks()
+        CY_Metabox::instance();
+
     }
 
     private function init_hooks() {
+        CY_CPT::instance();
+        CY_Taxonomy::instance();
+
         add_action( 'init', array( $this, 'load_textdomain' ) );
+        register_activation_hook( CY_FILE, array( $this, 'activate' ) );
+        register_deactivation_hook( CY_FILE, array( $this, 'deactivate' ) );
     }
+
 
     public function load_textdomain() {
         load_plugin_textdomain(
